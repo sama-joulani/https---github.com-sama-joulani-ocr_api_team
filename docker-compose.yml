@@ -1,0 +1,12 @@
+# Minimal compose file for local runs.
+# Usage:
+#   docker compose up --build
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      OCR_DEVICE: "cpu"
+      OCR_MAX_FILE_SIZE: "10485760"
+    restart: unless-stopped

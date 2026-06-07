@@ -1,0 +1,50 @@
+[project]
+# Local Passport OCR API
+# Extracts structured fields (name, DOB, nationality, ...) from passports and
+# travel documents. Uses PaddleOCR (PP-OCRv5) for multilingual recognition and
+# a custom ICAO 9303 MRZ parser for high-accuracy passport fields.
+name = "ocr_api"
+version = "0.1.0"
+description = "Local OCR API for passports and travel documents"
+requires-python = ">=3.10"
+readme = "README.md"
+
+dependencies = [
+    # API layer
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+
+    # Image handling
+    "pillow>=10.4.0",
+    "opencv-python-headless>=4.10.0",
+    "numpy>=1.26.0",
+
+    # OCR engine. We pin the CPU build of paddlepaddle by default.
+    # Install paddlepaddle-gpu separately to enable GPU.
+    # See README for GPU install instructions.
+    "paddlepaddle>=3.2.0",
+    "paddleocr>=3.2.0",
+]
+
+[project.optional-dependencies]
+# Dev / test extras: install with `pip install -e .[dev]`
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+# Tests live under tests/. Keep output quiet by default.
+testpaths = ["tests"]
+addopts = "-q"
